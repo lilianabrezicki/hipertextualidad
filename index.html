@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrecruzamientos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <nav class="map" aria-label="Mapa de nodos de la presentación">
+    <div class="brand">Entrecruzamientos <span>/red</span></div>
+    <ol id="node-nav">
+      <li><button data-target="inicio">Punto de partida</button></li>
+      <li><button data-target="concepto">Qué es el hipertexto</button></li>
+      <li><button data-target="historia">De Rayuela a Wikipedia</button></li>
+      <li><button data-target="estructura">Lineal vs. hipertextual</button></li>
+      <li><button data-target="demo">Experimentá el cruce</button></li>
+      <li><button data-target="ejemplos">Ejemplos didácticos</button></li>
+      <li><button data-target="criterios">Evaluar un hipertexto</button></li>
+      <li><button data-target="cierre">Para seguir pensando</button></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <canvas id="net-canvas" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Profesorado de Educación Primaria · Alfabetización digital</span>
+        <h1>Hipertextualidad<br><em>Entrecruzamiento de narrativas en la red</em></h1>
+        <p class="lede">Ningún texto en la web se lee de una sola manera. Cada palabra subrayada es una bifurcación, cada clic es una decisión de lectura. Este material te propone entender esa estructura — y a mirar con otros ojos los materiales didácticos que algún día vas a elegir para tu aula.</p>
+        <div class="tags">
+          <span>nodo</span><span>enlace</span><span>lexía</span><span>rizoma</span><span>multilinealidad</span>
+        </div>
+        <div class="objective">
+          <span class="eyebrow">Objetivo de la clase</span>
+          <p>Comprender la estructura de la narrativa de los materiales didácticos, valorando la utilización del hipertexto en ellos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepto">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">01 — Concepto</span>
+          <h2>¿Qué es, exactamente, un hipertexto?</h2>
+          <p class="lede">La palabra es más vieja que internet. Y la idea, más vieja todavía.</p>
+        </div>
+
+        <div class="grid-2" style="margin-top:2rem; align-items:start;">
+          <div class="card">
+            <p>En 1965, el filósofo y sociólogo <strong>Theodor Nelson</strong> acuñó el término <span class="mono">hypertext</span> para nombrar una escritura no secuencial: un texto que se bifurca, que le permite a quien lee elegir su recorrido, y que se muestra mejor en una pantalla interactiva que en una página impresa.</p>
+            <p>Pero fue el crítico literario <strong>George Landow</strong> quien mostró, en 1992, que esa idea ya estaba anticipada por la teoría literaria. Landow leyó el hipertexto digital a la luz de autores como Roland Barthes y encontró un parentesco asombroso.</p>
+            <p style="margin:0;">En <em>S/Z</em> (1970), Barthes había descripto el <strong>«texto ideal»</strong> como una red de significantes sin principio: <span style="color:var(--ink-soft); font-style:italic;">«es reversible, accedemos a él por varias entradas de las cuales ninguna puede decirse, con seguridad, sea la principal»</span>. Escrito sin pensar en computadoras, es casi una definición de página web.</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="card term-card">
+              <span class="tag">Nodo</span>
+              <h4>La unidad mínima de lectura</h4>
+              <p>Un fragmento de texto (una lexía, en términos de Barthes) que puede leerse de forma relativamente autónoma. En la web: una página, un párrafo, una entrada de wiki.</p>
+            </div>
+            <div class="card term-card">
+              <span class="tag">Enlace</span>
+              <h4>La decisión hecha camino</h4>
+              <p>La conexión entre dos nodos. No es neutral: cada enlace propone un recorrido posible y descarta, momentáneamente, todos los demás.</p>
+            </div>
+            <div class="card term-card">
+              <span class="tag">Rizoma</span>
+              <h4>La metáfora de Deleuze y Guattari</h4>
+              <p>Una estructura sin centro ni jerarquía fija, donde «cualquier punto puede ser conectado con cualquier otro». Se opone al árbol, que tiene raíz, tronco y un único orden de crecimiento.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">02 — Antecedentes</span>
+          <h2>De Rayuela a Wikipedia</h2>
+          <p class="lede">La hipertextualidad no nació con la web. La literatura la venía ensayando desde antes.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="item">
+            <span class="year">1941</span>
+            <h4>Jorge Luis Borges — «El jardín de senderos que se bifurcan»</h4>
+            <p>Un cuento que imagina una novela-laberinto donde, ante cada decisión, el personaje no elige una alternativa: las toma todas, y el relato se ramifica en futuros simultáneos. Uno de los antecedentes más citados de la narrativa hipertextual, veinticuatro años antes de que existiera esa palabra.</p>
+          </div>
+          <div class="item">
+            <span class="year">1963</span>
+            <h4>Julio Cortázar — Rayuela</h4>
+            <p>La novela ofrece un «tablero de dirección»: puede leerse de corrido, del 1 al 56, o siguiendo un orden alternativo que salta entre capítulos y «capítulos prescindibles». El lector arma su propio recorrido de lectura antes de que existieran los hipervínculos.</p>
+          </div>
+          <div class="item">
+            <span class="year">1965</span>
+            <h4>Theodor Nelson acuña «hypertext»</h4>
+            <p>En un paper para la ACM, propone la escritura no lineal como forma natural de organizar información compleja, cambiante e indeterminada.</p>
+          </div>
+          <div class="item">
+            <span class="year">1987</span>
+            <h4>Michael Joyce — afternoon, a story</h4>
+            <p>Considerada la primera ficción hipertextual digital de relevancia literaria, escrita con el programa Storyspace: una red de fragmentos que el lector recorre haciendo clic.</p>
+          </div>
+          <div class="item">
+            <span class="year">1992</span>
+            <h4>George Landow teoriza la convergencia</h4>
+            <p>En <em>Hypertext: The Convergence of Contemporary Critical Theory and Technology</em>, muestra que Barthes, Foucault y Derrida ya pensaban el texto como red antes de que la tecnología lo hiciera posible a gran escala.</p>
+          </div>
+          <div class="item">
+            <span class="year">Hoy</span>
+            <h4>Wikipedia, y el hipertexto como paisaje cotidiano</h4>
+            <p>Una enciclopedia sin un único orden de lectura posible: cada artículo es un nodo, cada palabra celeste una bifurcación. Nadie la lee «de principio a fin» — y sin embargo, para varias generaciones, es la experiencia de lectura más frecuente que existe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="estructura">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">03 — Estructura</span>
+          <h2>Dos maneras de organizar una narrativa</h2>
+          <p class="lede">Tocá cada tarjeta para ver cómo se organiza la lectura en cada estructura.</p>
+        </div>
+
+        <div class="compare">
+          <div class="flip" tabindex="0" role="button" aria-label="Ver estructura lineal">
+            <div class="flip-inner">
+              <div class="flip-face front">
+                <span class="tag">Estructura A</span>
+                <h3>Narrativa lineal</h3>
+                <p class="measure" style="color:var(--ink-soft);">El modelo del libro tradicional: un único camino, definido por quien escribe.</p>
+                <span class="flip-hint">tocar para ver el detalle →</span>
+              </div>
+              <div class="flip-face back">
+                <span class="tag">En la práctica</span>
+                <ul>
+                  <li>Principio, nudo y desenlace en un orden fijo.</li>
+                  <li>Un solo recorrido de lectura posible.</li>
+                  <li>Quien escribe controla el ritmo y la información que se revela en cada momento.</li>
+                  <li>Quien lee sigue: su margen de decisión es mínimo.</li>
+                  <li>Ejemplo: un cuento en un manual escolar impreso, de la página 34 a la 36.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip" tabindex="0" role="button" aria-label="Ver estructura hipertextual">
+            <div class="flip-inner">
+              <div class="flip-face front">
+                <span class="tag">Estructura B</span>
+                <h3>Narrativa hipertextual</h3>
+                <p class="measure" style="color:var(--ink-soft);">El modelo de la red: múltiples nodos conectados, sin un único orden de lectura.</p>
+                <span class="flip-hint">tocar para ver el detalle →</span>
+              </div>
+              <div class="flip-face back">
+                <span class="tag">En la práctica</span>
+                <ul>
+                  <li>Múltiples nodos, conectados por enlaces en más de una dirección.</li>
+                  <li>Muchos recorridos posibles; ninguno es «el» recorrido correcto.</li>
+                  <li>Quien lee co-construye el sentido decidiendo qué seguir y qué dejar de lado.</li>
+                  <li>No hay un único final: hay puntos donde la lectura puede detenerse.</li>
+                  <li>Ejemplo: la misma efeméride escolar, en una web con enlaces a imágenes, un mapa y un video.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">04 — Experiencia</span>
+          <h2>Experimentá el entrecruzamiento</h2>
+          <p class="lede">Un micro-relato de seis nodos, ambientado en una biblioteca escolar. Elegí un camino. El mapa de la derecha se va a ir completando con los cruces que vayas descubriendo — probá volver a leerlo tomando otro camino.</p>
+        </div>
+
+        <div class="fiction">
+          <div class="fiction-text">
+            <span class="fiction-node-label" id="fiction-node-label">nodo A</span>
+            <p id="fiction-text"></p>
+            <div class="fiction-choices" id="fiction-choices"></div>
+            <button class="fiction-restart" id="fiction-restart">↺ empezar de nuevo, por otro camino</button>
+          </div>
+          <div class="fiction-map">
+            <svg id="fiction-map-svg" viewBox="0 0 300 200" role="img" aria-label="Mapa de nodos del relato y sus conexiones"></svg>
+            <p class="caption">El nodo E se puede alcanzar desde tres caminos distintos: ahí está el entrecruzamiento. Cuantos más caminos recorras, más líneas del mapa se van a iluminar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ejemplos">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">05 — Ejemplos concretos</span>
+          <h2>El hipertexto en materiales didácticos</h2>
+          <p class="lede">No hace falta ir muy lejos: seguramente ya usaste varios de estos ejemplos, o los vas a encontrar en tu propia práctica docente.</p>
+        </div>
+
+        <div class="tabs-nav" role="tablist" aria-label="Ejemplos de materiales hipertextuales">
+          <button role="tab" aria-selected="true" data-tab="wiki">Enciclopedias colaborativas</button>
+          <button role="tab" aria-selected="false" data-tab="webquest">WebQuest</button>
+          <button role="tab" aria-selected="false" data-tab="cuentos">Cuentos-app interactivos</button>
+          <button role="tab" aria-selected="false" data-tab="twine">Twine en el aula</button>
+          <button role="tab" aria-selected="false" data-tab="manual">Manual escolar digital</button>
+        </div>
+
+        <div class="tab-panel is-active" id="panel-wiki" role="tabpanel">
+          <div class="example-figure">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="70" cy="70" r="10" fill="var(--thread)"/>
+              <circle cx="30" cy="30" r="7" fill="var(--node)"/>
+              <circle cx="110" cy="30" r="7" fill="var(--node)"/>
+              <circle cx="30" cy="110" r="7" fill="var(--node)"/>
+              <circle cx="110" cy="110" r="7" fill="var(--node)"/>
+              <circle cx="70" cy="15" r="5" fill="var(--ink-faint)"/>
+              <g stroke="var(--line)" stroke-width="2">
+                <line x1="70" y1="70" x2="30" y2="30"/><line x1="70" y1="70" x2="110" y2="30"/>
+                <line x1="70" y1="70" x2="30" y2="110"/><line x1="70" y1="70" x2="110" y2="110"/>
+                <line x1="70" y1="70" x2="70" y2="15"/><line x1="30" y1="30" x2="70" y2="15"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <span class="example-meta">Wikipedia · Vikidia · enciclopedias escolares digitales</span>
+            <h4>Un artículo es un nodo entre miles</h4>
+            <p>Cada palabra celeste es una decisión: seguirla o no. Un chico que busca «volcán» puede terminar leyendo sobre placas tectónicas, sobre Pompeya o sobre un volcán de su provincia — según qué enlace elija. Es hipertexto en su forma más pura: sin un recorrido impuesto, con múltiples entradas posibles al mismo tema.</p>
+            <p style="margin:0;"><strong>Para pensar en el aula:</strong> ¿qué pasa cuando un chico de primaria se «pierde» siguiendo enlaces? ¿Es un problema o es, también, una forma legítima de explorar?</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-webquest" role="tabpanel">
+          <div class="example-figure">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="100" height="26" rx="4" fill="var(--node-soft)" stroke="var(--node)"/>
+              <rect x="20" y="56" width="46" height="64" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <rect x="74" y="56" width="46" height="30" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <rect x="74" y="90" width="46" height="30" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <span class="example-meta">Modelo Bernie Dodge, 1995</span>
+            <h4>Una tarea, con enlaces curados por el docente</h4>
+            <p>La WebQuest es una actividad de investigación en la que casi toda la información proviene de enlaces seleccionados por quien enseña. El hipertexto está ahí, pero acotado: no es la red abierta de internet, sino un recorrido con puntos de entrada y salida pensados a propósito.</p>
+            <p style="margin:0;"><strong>Para pensar en el aula:</strong> curar los enlaces es, en sí mismo, un acto de diseño narrativo — decidís qué nodos existen y cómo se conectan.</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-cuentos" role="tabpanel">
+          <div class="example-figure">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="9" fill="var(--thread)"/>
+              <circle cx="90" cy="30" r="7" fill="var(--node)"/>
+              <circle cx="100" cy="70" r="7" fill="var(--node)"/>
+              <circle cx="60" cy="100" r="7" fill="var(--node)"/>
+              <circle cx="30" cy="90" r="7" fill="var(--ink-faint)"/>
+              <path d="M40 40 L90 30 L100 70 L60 100 L30 90 L40 40" fill="none" stroke="var(--line)" stroke-width="2"/>
+              <path d="M40 40 L100 70" stroke="var(--line)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <span class="example-meta">Libros-app con bifurcaciones · «elegí tu propia aventura» digital</span>
+            <h4>El lector-chico decide qué le pasa al personaje</h4>
+            <p>Apps de cuentos donde, al final de cada pantalla, aparecen dos o tres opciones que llevan a distintos finales. Retoma directamente la tradición de los libros-juego de los años 80, pero con la lógica de nodos y enlaces propia del hipertexto digital.</p>
+            <p style="margin:0;"><strong>Para pensar en el aula:</strong> es un excelente punto de entrada para primaria, porque hace visible la bifurcación sin exigir demasiada carga cognitiva: pocas opciones, bien señalizadas.</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-twine" role="tabpanel">
+          <div class="example-figure">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="15" width="35" height="24" rx="3" fill="var(--surface)" stroke="var(--thread)" stroke-width="2"/>
+              <rect x="90" y="15" width="35" height="24" rx="3" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <rect x="15" y="100" width="35" height="24" rx="3" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <rect x="90" y="100" width="35" height="24" rx="3" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <rect x="52" y="58" width="35" height="24" rx="3" fill="var(--node-soft)" stroke="var(--node)" stroke-width="2"/>
+              <path d="M50 27 L52 70 M107 39 L69 58 M50 100 L69 82 M107 100 L87 82" stroke="var(--line)" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <span class="example-meta">Herramienta gratuita, código abierto</span>
+            <h4>Los propios estudiantes escriben en nodos</h4>
+            <p>Twine es un editor visual donde cada pasaje se dibuja como una caja, y los enlaces entre pasajes se trazan como flechas. Permite que sean los chicos y chicas quienes construyan una narrativa ramificada — dejando de ser solo lectores de hipertexto para pasar a ser sus autores.</p>
+            <p style="margin:0;"><strong>Para pensar en el aula:</strong> escribir un cuento con tres finales posibles es, para un estudiante de primaria, una forma muy concreta de entender qué es un nodo y qué es un enlace.</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-manual" role="tabpanel">
+          <div class="example-figure">
+            <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="25" y="15" width="90" height="110" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+              <line x1="38" y1="35" x2="102" y2="35" stroke="var(--ink-faint)" stroke-width="2"/>
+              <line x1="38" y1="48" x2="90" y2="48" stroke="var(--thread)" stroke-width="2"/>
+              <line x1="38" y1="61" x2="102" y2="61" stroke="var(--ink-faint)" stroke-width="2"/>
+              <line x1="38" y1="74" x2="75" y2="74" stroke="var(--thread)" stroke-width="2"/>
+              <line x1="38" y1="87" x2="102" y2="87" stroke="var(--ink-faint)" stroke-width="2"/>
+              <line x1="38" y1="100" x2="95" y2="100" stroke="var(--thread)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <span class="example-meta">Libros de texto en formato digital / PDF enriquecido</span>
+            <h4>El mismo contenido, con salidas hacia afuera</h4>
+            <p>Un manual escolar digital que agrega, dentro del texto, enlaces hacia un video, una actividad interactiva o un glosario. La estructura narrativa de base sigue siendo bastante lineal — pero se abren «ventanas» hipertextuales que amplían, sin obligar a salir del recorrido principal.</p>
+            <p style="margin:0;"><strong>Para pensar en el aula:</strong> es un buen ejemplo de hipertextualidad «moderada», útil quizás para primer ciclo, donde demasiada bifurcación puede desorientar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="criterios">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">06 — Herramienta de análisis</span>
+          <h2>¿Cómo evaluamos un hipertexto didáctico?</h2>
+          <p class="lede">Seis preguntas para llevar a la selección o al diseño de cualquier material para primaria.</p>
+        </div>
+
+        <div class="criteria">
+          <div class="criterion">
+            <span class="num">1</span>
+            <div><h4>Coherencia a pesar de la fragmentación</h4><p>¿Cada nodo se entiende por sí mismo, aunque el lector llegue a él por un camino distinto al previsto?</p></div>
+          </div>
+          <div class="criterion">
+            <span class="num">2</span>
+            <div><h4>Señalización clara del enlace</h4><p>¿Se distingue visualmente qué es clickeable y qué no? Un chico de 7 años no debería tener que adivinarlo.</p></div>
+          </div>
+          <div class="criterion">
+            <span class="num">3</span>
+            <div><h4>Carga cognitiva razonable</h4><p>Según Richard Mayer, demasiados enlaces simultáneos generan una carga «extraña» que compite con el aprendizaje. ¿Hay pocos caminos, bien elegidos?</p></div>
+          </div>
+          <div class="criterion">
+            <span class="num">4</span>
+            <div><h4>Enlaces con valor real</h4><p>¿Cada bifurcación aporta algo genuino, o son enlaces decorativos que solo distraen?</p></div>
+          </div>
+          <div class="criterion">
+            <span class="num">5</span>
+            <div><h4>Posibilidad de volver</h4><p>¿El material deja claro cómo regresar al punto anterior? Perderse sin poder volver desalienta la exploración.</p></div>
+          </div>
+          <div class="criterion">
+            <span class="num">6</span>
+            <div><h4>Autonomía acorde a la edad</h4><p>¿El grado de libertad de navegación es el adecuado para el ciclo — más guiado en primer ciclo, más abierto en segundo?</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cierre">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">07 — Cierre</span>
+          <h2>Para seguir pensando</h2>
+          <p class="lede">Una autoevaluación rápida, y una actividad para llevar a tu próxima planificación.</p>
+        </div>
+
+        <div class="quiz-card" id="quiz"></div>
+
+        <div class="closing-activity">
+          <span class="eyebrow">Actividad de cierre</span>
+          <ol>
+            <li>Elegí un material didáctico que ya usaste o que conocés (un libro digital, una web educativa, una app de cuentos) y aplicale la grilla de seis criterios de la sección anterior.</li>
+            <li>Diseñá, en papel o con Twine, un micro-relato hipertextual de cuatro nodos pensado para tu futuro grupo de estudiantes. Marcá dónde se produce, si es que se produce, algún entrecruzamiento como el que viste en la demo.</li>
+            <li>Compartí tu micro-relato con un compañero o compañera e intercambien recorridos: ¿leyeron lo mismo, en el mismo orden?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <span class="eyebrow">Referencias</span>
+        <div class="refs" style="margin-top:1em;">
+          <p>Barthes, R. (1970). <em>S/Z</em>. Éditions du Seuil.</p>
+          <p>Borges, J. L. (1941). «El jardín de senderos que se bifurcan», en <em>Ficciones</em>.</p>
+          <p>Cortázar, J. (1963). <em>Rayuela</em>. Editorial Sudamericana.</p>
+          <p>Deleuze, G. y Guattari, F. (1980). <em>Mil mesetas</em>. Les Éditions de Minuit.</p>
+          <p>Dodge, B. (1995). WebQuest model, San Diego State University.</p>
+          <p>Landow, G. (1992). <em>Hypertext: The Convergence of Contemporary Critical Theory and Technology</em>. Johns Hopkins University Press.</p>
+          <p>Mayer, R. (2001). <em>Multimedia Learning</em>. Cambridge University Press.</p>
+          <p>Nelson, T. (1965). «Complex information processing: a file structure for the complex, the changing and the indeterminate», ACM.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
